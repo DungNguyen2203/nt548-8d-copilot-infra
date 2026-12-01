@@ -13,7 +13,7 @@ Từ thư mục gốc, với Terraform 1.12.2 và Ansible 2.18 chạy trên Linu
 
 ```bash
 terraform -chdir=ops/terraform fmt -check
-terraform -chdir=ops/terraform init -backend=false -lockfile=readonly
+terraform -chdir=ops/terraform init -backend=false
 terraform -chdir=ops/terraform validate
 ansible-playbook --syntax-check -i localhost, ops/ansible/k3s.yml
 ```

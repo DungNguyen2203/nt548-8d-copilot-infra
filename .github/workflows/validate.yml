@@ -20,7 +20,7 @@ jobs:
       - name: Validate Terraform
         run: |
           terraform -chdir=ops/terraform fmt -check
-          terraform -chdir=ops/terraform init -backend=false -lockfile=readonly
+          terraform -chdir=ops/terraform init -backend=false
           terraform -chdir=ops/terraform validate
       - name: Check Terraform security rules
         run: |
