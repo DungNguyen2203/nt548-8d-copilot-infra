@@ -1,0 +1,33 @@
+name: Validate NT548 infrastructure
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.12.2'
+      - name: Validate Terraform
+        run: |
+          terraform -chdir=ops/terraform fmt -check
+          terraform -chdir=ops/terraform init -backend=false -lockfile=readonly
+          terraform -chdir=ops/terraform validate
+      - name: Check Terraform security rules
+        run: |
+          docker run --rm --entrypoint python \
+            -v "$PWD/ops/terraform:/infra:ro" -v "$PWD/ops/scripts:/checks:ro" \
+            bridgecrew/checkov:3.2.495 /checks/check-iac.py --infra /infra
+      - name: Validate Ansible
+        run: |
+          python -m pip install 'ansible-core==2.18.13'
+          ansible-playbook --syntax-check -i localhost, ops/ansible/k3s.yml
