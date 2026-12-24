@@ -18,6 +18,6 @@ terraform -chdir=ops/terraform validate
 ansible-playbook --syntax-check -i localhost, ops/ansible/k3s.yml
 ```
 
-Xem hướng dẫn triển khai AWS Academy trong `ops/ACADEMY.md` của repo ứng dụng. Khi tách repo, dùng checkout này cho `ops/terraform`, `ops/ansible` và file mà playbook tham chiếu. Repo ứng dụng giữ script tunnel và pipeline phát hành. Lưu state Terraform, inventory thật và khóa máy vận hành ngoài Git.
+Xem hướng dẫn triển khai AWS Academy trong [ops/ACADEMY.md](https://github.com/duytran2525/nt548-8d-copilot/blob/nt548/8d-devops/ops/ACADEMY.md) của repo ứng dụng. Các lần triển khai của nhóm dùng `ops/` trong repo ứng dụng, repo này là bản tách riêng. Khi tách repo, dùng checkout này cho `ops/terraform`, `ops/ansible` và file mà playbook tham chiếu. Repo ứng dụng giữ script tunnel và pipeline phát hành. Lưu state Terraform, inventory thật và khóa máy vận hành ngoài Git.
 
-Snapshot gốc từ repo ứng dụng ở commit `078feaa5bd0179aeb1f84feb8a342d4ccc3a169a`.
+Snapshot gốc từ repo ứng dụng ở commit `078feaa5bd0179aeb1f84feb8a342d4ccc3a169a`. Ngày 25/12/2026, nhóm đồng bộ lại `ops/ansible` và các script node từ commit `f18c0f1d242699955db6e5e04405d340704d1f25`.
